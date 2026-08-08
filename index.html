@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnBD - Demo</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+  min-height:100vh;
+}
+
+.container{
+  max-width:480px;
+  margin:auto;
+  padding:20px;
+}
+
+.logo{
+  text-align:center;
+  font-size:30px;
+  font-weight:bold;
+  margin:25px 0;
+}
+
+.logo span{
+  color:#22c55e;
+}
+
+.card{
+  background:#1e293b;
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+.balance{
+  text-align:center;
+}
+
+.balance small{
+  color:#94a3b8;
+}
+
+.balance h1{
+  color:#22c55e;
+  margin:10px 0;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:none;
+  border-radius:10px;
+  background:#334155;
+  color:white;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:#22c55e;
+  color:#062e16;
+  font-weight:bold;
+  font-size:16px;
+}
+
+button:hover{
+  opacity:.9;
+}
+
+.task{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid #334155;
+}
+
+.task:last-child{
+  border-bottom:none;
+}
+
+.task button{
+  width:auto;
+  padding:9px 15px;
+  margin:0;
+}
+
+.nav{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.nav button{
+  background:#334155;
+  color:white;
+}
+
+.hidden{
+  display:none;
+}
+
+.note{
+  color:#94a3b8;
+  font-size:13px;
+  text-align:center;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">
+    Earn<span>BD</span>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="card">
+    <h2>🔐 Login</h2>
+
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p class="note">
+      Demo website — এখনো বাস্তব টাকা লেনদেন নেই।
+    </p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+
+    <div class="card balance">
+      <small>💰 Demo Balance</small>
+      <h1>৳ <span id="balance">0</span></h1>
+      <p>Welcome to EarnBD</p>
+    </div>
+
+    <div class="card">
+      <h2>📋 Available Tasks</h2>
+
+      <div class="task">
+        <span>Task 1<br><small>Visit website</small></span>
+        <button onclick="completeTask(5)">+৳5</button>
+      </div>
+
+      <div class="task">
+        <span>Task 2<br><small>Complete offer</small></span>
+        <button onclick="completeTask(10)">+৳10</button>
+      </div>
+
+      <div class="task">
+        <span>Task 3<br><small>Daily check-in</small></span>
+        <button onclick="completeTask(2)">+৳2</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👥 Referral</h2>
+      <p style="margin-top:10px;color:#94a3b8;">
+        বন্ধুদের Invite করে কমিশন পাওয়ার ব্যবস্থা পরে যোগ করা যাবে।
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>💸 Withdrawal</h2>
+      <p style="margin:10px 0;color:#94a3b8;">
+        Demo mode — বাস্তব Withdrawal এখনো চালু হয়নি।
+      </p>
+      <button onclick="alert('Demo mode: Withdrawal এখনো চালু হয়নি।')">
+        Withdraw
+      </button>
+    </div>
+
+    <div class="nav">
+      <button onclick="showHome()">🏠 Home</button>
+      <button onclick="alert('Demo Wallet')">💰 Wallet</button>
+      <button onclick="logout()">🚪 Logout</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+let balance = 0;
+
+function login(){
+
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  if(email === "" || password === ""){
+    alert("Email এবং Password দিন");
+    return;
+  }
+
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+}
+
+function completeTask(amount){
+
+  balance += amount;
+
+  document.getElementById("balance").innerText = balance;
+
+  alert("Task completed! Demo balance +৳" + amount);
+
+}
+
+function logout(){
+
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+
+}
+
+function showHome(){
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+</script>
+
+</body>
+  </html>
